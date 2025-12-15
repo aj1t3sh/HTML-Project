@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submissions - Learnify</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #2c2c2c;
+    }
+
+    header {
+      background-color: #0f1c2e;
+      color: #fff;
+      padding: 20px 50px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .logo-container img {
+      border-radius: 8px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .description-box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 35px;
+    }
+
+    .description-box h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .description-box p {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f1c2e;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .links a {
+      color: #e0e1dd;
+      margin-left: 1050px;
+      transition: color 0.3s ease;
+    }
+
+    .links a:hover {
+      color: #f4d160;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+    <img src="Learnify.jpg" alt="Logo" width="50" height="50">
+    </div>
+    <h1>Learnify – Submissions</h1>
+    <div class="links">
+          <a href="index.html"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path fill-rule="evenodd" d="M11.293 3.293a1 1 0 0 1 1.414 0l6 6 2 2a1 1 0 0 1-1.414 1.414L19 12.414V19a2 2 0 0 1-2 2h-3a1 1 0 0 1-1-1v-3h-2v3a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-6.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2 6-6Z" clip-rule="evenodd"/>
+</svg>
+</a>
+        </div>
+  </header>
+
+  <div class="container">
+
+    <div class="description-box">
+      <h2>Submission Section</h2>
+      <p>
+        This section allows you to upload and manage all your task or project submissions.  
+        You can upload new files, review previously submitted work, check feedback from teachers,  
+        and track the status of each submission easily.
+      </p>
+    </div>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>Upload Submission</h3>
+        <p>Submit your files, documents, or project work here.</p>
+      </div>
+
+      <div class="card">
+        <h3>Pending Submissions</h3>
+        <p>See all submissions that still need to be uploaded.</p>
+      </div>
+
+      <div class="card">
+        <h3>Submitted Work</h3>
+        <p>View all files and tasks you have successfully submitted.</p>
+      </div>
+
+      <div class="card">
+        <h3>Feedback & Grades</h3>
+        <p>Check teacher reviews, feedback, and your performance.</p>
+      </div>
+
+    </div>
+
+    
+
+  </div>
+
+</body>
+</html>
