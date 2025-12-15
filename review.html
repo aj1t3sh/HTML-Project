@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body {
+  background: linear-gradient(135deg, #0f1c2e, #1b2d4f);
+  font-family: "Inter", sans-serif;
+  padding: 40px;
+}
+
+.review-box {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 30px;
+  color: #fff;
+}
+
+.review-box h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+}
+
+th {
+  background: rgba(255,255,255,0.2);
+}
+
+tr:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.reviewed { background: #2ecc71; }
+.pending { background: #f4d160; color: #000; }
+
+    </style>
+</head>
+<body>
+    <div class="review-box">
+  <h2>Review Submissions</h2>
+  <table>
+    <tr>
+      <th>Project</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td>Portfolio Website</td>
+      <td>12 Dec 2025</td>
+      <td><span class="status reviewed">Reviewed</span></td>
+    </tr>
+    <tr>
+      <td>SCSS Layout</td>
+      <td>18 Dec 2025</td>
+      <td><span class="status pending">Pending</span></td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

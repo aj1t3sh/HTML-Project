@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f1c2e, #1b2d4f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-wrapper {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.upload-wrapper h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.upload-form input[type="text"],
+.upload-form textarea,
+.upload-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.upload-form textarea {
+  resize: none;
+  height: 90px;
+}
+
+.upload-form input[type="file"] {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.upload-form label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.upload-form button {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f4d160, #ffb703);
+  color: #1b1b1b;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.upload-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(244, 209, 96, 0.45);
+}
+
+
+@media (max-width: 600px) {
+  .upload-wrapper {
+    margin: 20px;
+    padding: 25px;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div class="upload-wrapper">
+  <h2>Upload Project</h2>
+
+  <form class="upload-form">
+    <label>Project Title</label>
+    <input type="text" placeholder="Enter project title" required>
+
+    <label>Description</label>
+    <textarea placeholder="Short project description"></textarea>
+
+    <label>Upload File</label>
+    <input type="file" required>
+
+    <button type="submit">Upload Project</button>
+
+    
+  </form>
+</div>
+
+</body>
+</html>
