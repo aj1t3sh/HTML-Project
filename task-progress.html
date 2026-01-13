@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Progress</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.box{
+  max-width:500px;
+  margin:80px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Task Progress</h2>
+<p id="progress"></p>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let completed = tasks.filter(t=>t.status==="Completed").length;
+let total = tasks.length;
+
+document.getElementById("progress").innerHTML =
+`Completed ${completed} out of ${total} tasks`;
+</script>
+
+</body>
+</html>

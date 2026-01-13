@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Activity</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.container{
+  max-width:700px;
+  margin:60px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Daily Activity</h2>
+<p>Activity is based on task creation and completion.</p>
+<p id="activity"></p>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+document.getElementById("activity").innerHTML =
+`You have worked on ${tasks.length} tasks so far.`;
+</script>
+
+</body>
+</html>

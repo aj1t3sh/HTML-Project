@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Projects</title>
+
+<style>
+body{
+  background:#f4f6f9;
+  font-family:Inter;
+}
+.container{
+  max-width:800px;
+  margin:40px auto;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>All Projects</h2>
+<div id="list"></div>
+</div>
+
+<script>
+let projects = JSON.parse(localStorage.getItem("projects")) || [];
+let list = document.getElementById("list");
+
+projects.forEach(p=>{
+  list.innerHTML += `
+  <div class="card">
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <strong>Status:</strong> ${p.status}
+  </div>`;
+});
+</script>
+
+</body>
+</html>

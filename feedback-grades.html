@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback & Grades</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.container{
+  max-width:700px;
+  margin:60px auto;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Feedback & Grades</h2>
+<div id="feedback"></div>
+</div>
+
+<script>
+let subs = JSON.parse(localStorage.getItem("submissions")) || [];
+let box = document.getElementById("feedback");
+
+subs.forEach(s=>{
+  box.innerHTML += `
+  <div class="card">
+    <h3>${s.title}</h3>
+    <p>Feedback: ${s.feedback}</p>
+    <p>Grade: ${s.grade}</p>
+  </div>`;
+});
+</script>
+
+</body>
+</html>

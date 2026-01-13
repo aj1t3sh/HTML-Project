@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Productivity Insights</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.box{
+  max-width:500px;
+  margin:80px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+}
+.progress{
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:15px;
+}
+.fill{
+  height:100%;
+  background:#0f1c2e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Productivity</h2>
+<div class="progress">
+  <div class="fill" id="bar"></div>
+</div>
+<p id="percent"></p>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let completed = tasks.filter(t=>t.status==="Completed").length;
+let percent = tasks.length ? (completed/tasks.length)*100 : 0;
+
+document.getElementById("bar").style.width = percent+"%";
+document.getElementById("percent").innerText =
+Math.round(percent)+"% productivity";
+</script>
+
+</body>
+</html>

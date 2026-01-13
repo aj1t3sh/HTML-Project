@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Project</title>
+
+<style>
+body{
+  background:#f4f6f9;
+  font-family:Inter;
+}
+.box{
+  max-width:500px;
+  margin:80px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+}
+input,textarea,button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+}
+button{
+  background:#0f1c2e;
+  color:white;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Create New Project</h2>
+
+<input id="title" placeholder="Project Title">
+<textarea id="desc" placeholder="Description"></textarea>
+
+<button onclick="saveProject()">Save Project</button>
+</div>
+
+<script>
+function saveProject(){
+  let projects = JSON.parse(localStorage.getItem("projects")) || [];
+  projects.push({
+    title: title.value,
+    desc: desc.value,
+    status: "Not Started"
+  });
+  localStorage.setItem("projects", JSON.stringify(projects));
+  alert("Project Saved!");
+  location.href="view.html";
+}
+</script>
+
+</body>
+</html>

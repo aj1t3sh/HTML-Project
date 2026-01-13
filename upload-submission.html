@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Submission</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.box{
+  max-width:500px;
+  margin:80px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+}
+input,button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+}
+button{
+  background:#0f1c2e;
+  color:white;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Upload Submission</h2>
+
+<input id="title" placeholder="Submission Title">
+<input type="file">
+
+<button onclick="saveSubmission()">Submit</button>
+</div>
+
+<script>
+function saveSubmission(){
+  let subs = JSON.parse(localStorage.getItem("submissions")) || [];
+  subs.push({
+    title: title.value,
+    status: "Submitted",
+    feedback: "Pending",
+    grade: "-"
+  });
+  localStorage.setItem("submissions",JSON.stringify(subs));
+  alert("Submission Uploaded");
+  location.href="submitted-work.html";
+}
+</script>
+
+</body>
+</html>

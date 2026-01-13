@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Progress</title>
+
+<style>
+body{font-family:Inter;background:#f4f6f9}
+.container{
+  max-width:700px;
+  margin:40px auto;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Project Progress</h2>
+<div id="progress"></div>
+</div>
+
+<script>
+let projects = JSON.parse(localStorage.getItem("projects")) || [];
+let box = document.getElementById("progress");
+
+projects.forEach(p=>{
+  box.innerHTML += `
+  <div class="card">
+    <h3>${p.title}</h3>
+    <p>Status: ${p.status}</p>
+  </div>`;
+});
+</script>
+
+</body>
+</html>

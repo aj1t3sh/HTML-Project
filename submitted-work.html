@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Submitted Work</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.container{
+  max-width:700px;
+  margin:60px auto;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Submitted Work</h2>
+<div id="list"></div>
+</div>
+
+<script>
+let subs = JSON.parse(localStorage.getItem("submissions")) || [];
+let list = document.getElementById("list");
+
+subs.forEach(s=>{
+  list.innerHTML += `
+  <div class="card">
+    <h3>${s.title}</h3>
+    <p>Status: ${s.status}</p>
+  </div>`;
+});
+</script>
+
+</body>
+</html>

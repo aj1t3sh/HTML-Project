@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Milestones</title>
+
+<style>
+body{background:#f4f6f9;font-family:Inter}
+.container{
+  max-width:700px;
+  margin:60px auto;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Milestones Achieved</h2>
+<div id="milestones"></div>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let box = document.getElementById("milestones");
+
+tasks.forEach(t=>{
+  if(t.status==="Completed"){
+    box.innerHTML += `
+    <div class="card">
+      <h3>${t.title}</h3>
+      <p>Milestone achieved ✔</p>
+    </div>`;
+  }
+});
+</script>
+
+</body>
+</html>

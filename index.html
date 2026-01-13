@@ -3,235 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>| Student Group Project Management |</title>
+  <title>Student Dashboard | FEDF-PS35</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Inter", sans-serif;
-    }
-    body {
-      background-color: #f4f6f9;
-      color: #2c2c2c;
-      overflow-x: hidden;
-    }
-    header {
-      background-color: #0f1c2e;
-      color: #fff;
-      padding: 18px 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    header h1 {
-      font-size: 26px;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-    }
-    nav a {
-      color: #e0e1dd;
-      text-decoration: none;
-      margin-left: 24px;
-      font-weight: 500;
-      font-size: 15px;
-      transition: color 0.3s, transform 0.2s;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Inter",sans-serif;
     }
 
-    nav a:hover {
-      color: #f4d160;
-      transform: translateY(-2px);
+    body{
+      background:#f4f6f9;
+      color:#2c2c2c;
     }
 
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-container img {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .close-btn {
-      position: absolute;
-      top: 10px;
-      right: 20px;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
+    header{
+      background:#0f1c2e;
+      color:white;
+      padding:18px 60px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 10px rgba(0,0,0,.15);
+      position:sticky;
+      top:0;
+      z-index:100;
     }
 
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 100px 10%;
-      background: linear-gradient(135deg, #1b263b, #2f3e5b, #415a77);
-      color: white;
-      flex-wrap: wrap;
-      gap: 40px;
+    nav a{
+      color:#e0e1dd;
+      text-decoration:none;
+      margin-left:24px;
+      font-weight:500;
+      font-size:15px;
+      transition:.3s;
     }
 
-    .hero-content {
-      max-width: 500px;
+    nav a:hover{
+      color:#f4d160;
+      transform:translateY(-2px);
     }
 
-    .hero-content h2 {
-      font-family: "Playfair Display", serif;
-      font-size: 46px;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
+    .logo-container{
+      display:flex;
+      align-items:center;
+      gap:10px;
     }
 
-    .hero-content p {
-      font-size: 18px;
-      line-height: 1.7;
-      margin-bottom: 30px;
-      color: #dce3ec;
+    .logo-container img{
+      width:50px;
+      height:50px;
+      border-radius:10px;
     }
 
-    .btn {
-      padding: 13px 32px;
-      background-color: #f4d160;
-      color: #1b263b;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.3s, transform 0.2s;
-      font-size: 15px;
+    .hero{
+      padding:90px 10%;
+      background:linear-gradient(135deg,#1b263b,#2f3e5b,#415a77);
+      color:white;
+      text-align:center;
     }
 
-    .btn:hover {
-      background-color: #ffe580;
-      transform: translateY(-2px);
+    .hero h2{
+      font-family:"Playfair Display",serif;
+      font-size:44px;
+      margin-bottom:20px;
     }
 
-    .hero img {
-      width: 400px;
-      max-width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      transform: scale(1);
-      transition: transform 0.4s ease;
+    .hero p{
+      max-width:800px;
+      margin:0 auto;
+      font-size:18px;
+      line-height:1.7;
+      color:#dce3ec;
     }
 
-    .hero img:hover {
-      transform: scale(1.03);
-    }
-    .roles {
-      text-align: center;
-      padding: 80px 10%;
-      background: #fff;
-    }
-    .roles h2 {
-      font-family: "Playfair Display", serif;
-      font-size: 30px;
-      margin-bottom: 35px;
-      color: #1b263b;
-      letter-spacing: 0.5px;
-      text-decoration: underline;
-      text-underline-offset: 8px;
-    }
-    .role-cards {
-      display: flex;
-      justify-content: center;
-      gap: 50px;
-      flex-wrap: wrap;
-    }
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-      padding: 40px 30px;
-      width: 280px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .features{
+      padding:80px 10%;
+      background:#fff;
+      text-align:center;
     }
 
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    .features h2{
+      font-family:"Playfair Display",serif;
+      font-size:32px;
+      margin-bottom:40px;
+      color:#1b263b;
     }
 
-    .card h3 {
-      font-family: "Playfair Display", serif;
-      color: #2f4e6f;
-      margin-bottom: 14px;
-      font-size: 21px;
+    .feature-cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:35px;
     }
 
-    .card p {
-      font-size: 15.5px;
-      margin-bottom: 22px;
-      color: #555;
-      line-height: 1.6;
+    .card{
+      background:white;
+      padding:35px 30px;
+      border-radius:16px;
+      box-shadow:0 10px 25px rgba(0,0,0,.12);
+      transition:.3s;
+      position:relative;
     }
 
- 
-    .footer {
-      background-color: #0f1c2e;
-      color: #e0e1dd;
-      text-align: center;
-      padding: 25px 0;
-      font-size: 14px;
-      margin-top: 70px;
-      letter-spacing: 0.3px;
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:5px;
+      background:#f4c430;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      font-size:20px;
+      margin-bottom:12px;
+      color:#0f1c2e;
+    }
+
+    .card p{
+      font-size:15.5px;
+      color:#555;
+      line-height:1.6;
+    }
+
+    footer{
+      background:#0f1c2e;
+      color:#e0e1dd;
+      text-align:center;
+      padding:25px 0;
+      font-size:14px;
+      margin-top:70px;
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="logo-container">
-      <img src="Learnify.jpg" alt="FEDF-PS35 Logo">
-      <marquee behavior="scroll" direction="right" scrollamount="5" style="color: #ffffff; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
-        FEDF-PS35 Student Group Project Management Platform
-      </marquee>
-    </div>
-    <nav>
-      <a href="dashboard.html" id="dashboard-link">Dashboard</a>
-      <a href="projects.html" id="projects-link">Projects</a>
-      <a href="tasks.html" id="tasks-link">Tasks</a>
-      <a href="progress.html" id="progress-link">Progress</a>
-      <a href="submission.html" id="submissions-link">Submissions</a>
-    </nav>
-  </header>
-  <section class="hero">
-    <div class="hero-content">
-      <h2>Collaborate. Track. Succeed.</h2>
+
+<header>
+  <div class="logo-container">
+    <img src="Learnify.jpg" alt="Logo">
+    <marquee direction="right" scrollamount="5">
+      FEDF-PS35 Student Group Project Management Platform
+    </marquee>
+  </div>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="progress.html">Progress</a>
+    <a href="submission.html">Submissions</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Welcome to Your Student Workspace</h2>
+  <p>
+    This platform helps you collaborate with your team, manage group projects,
+    complete assigned tasks, track progress, and submit your work efficiently.
+    Everything you need for successful project execution is available here.
+  </p>
+</section>
+
+<section class="features">
+  <h2>What You Can Do</h2>
+
+  <div class="feature-cards">
+
+    <div class="card">
+      <h3>Manage Projects</h3>
       <p>
-        A web-based platform to manage student group projects efficiently.
-        Assign tasks, monitor progress, and submit work — all in one place.
+        View assigned group projects, understand objectives,
+        and organize your work effectively.
       </p>
-     <a href="#roles" class="btn">Get Started</a>
     </div>
-    <img src="GroupStudy.png" alt="Teamwork illustration" />
-  </section>
-  <section id="roles" class="roles">
-    <h2>Choose Your Role</h2>
-    <div class="role-cards">
-      <div class="card">
-        <h3>Admin (Teacher)</h3>
-        <p>Assign group projects, monitor progress, and review final submissions.</p>
-        <button class="btn" onclick="window.location.href='admin-login.html'">Admin Login</button>
-      </div>
-      <div class="card">
-        <h3>Student</h3>
-        <p>Collaborate with your team, track milestones, and submit your work.</p>
-        <button class="btn" onclick="window.location.href='student-login.html'">Student Login</button>
-      </div>
+
+    <div class="card">
+      <h3>Track Tasks</h3>
+      <p>
+        Monitor pending and completed tasks,
+        manage deadlines, and stay productive.
+      </p>
     </div>
-  </section>
-  <footer class="footer">
-    <p>© 2025 FEDF-PS35 | Student Group Project Management Platform</p>
-  </footer>
+
+    <div class="card">
+      <h3>Monitor Progress</h3>
+      <p>
+        Track your contribution and overall project progress
+        through visual indicators.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Submit Work</h3>
+      <p>
+        Upload assignments and project files securely
+        and review submission status.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2025 FEDF-PS35 | Student Group Project Management Platform
+</footer>
+
 </body>
 </html>
